@@ -1,14 +1,10 @@
 package nl.thijsnissen.adventofcode.aoc2025
 
 import nl.thijsnissen.adventofcode.AdventOfCode
+import nl.thijsnissen.adventofcode.AdventOfCode.Companion.Extension
 
-object Day06 : AdventOfCode<Long, Long>("input") {
+class Day06(override val ext: Extension) : AdventOfCode<Long, Long> {
     val worksheet: List<String> = input().lines()
-
-    fun <T> List<List<T>>.transpose(): List<List<T>> =
-        first().indices.map { c -> indices.map { r -> this[r][c] } }
-
-    fun <T> List<T>.padEnd(i: Int, elem: T): List<T> = plus(List(i - size) { _ -> elem })
 
     data class Problem(val numbers: List<Long>, val operation: Char) {
         fun solve(): Long =
@@ -19,6 +15,12 @@ object Day06 : AdventOfCode<Long, Long>("input") {
             }
 
         companion object {
+            private fun <T> List<List<T>>.transpose(): List<List<T>> =
+                first().indices.map { c -> indices.map { r -> this[r][c] } }
+
+            private fun <T> List<T>.padEnd(i: Int, elem: T): List<T> =
+                plus(List(i - size) { _ -> elem })
+
             fun fromMatchResults(mrs: List<MatchResult>): Problem =
                 Problem(mrs.dropLast(1).map { it.value.toLong() }, mrs.last().value.first())
 
@@ -55,5 +57,5 @@ object Day06 : AdventOfCode<Long, Long>("input") {
 }
 
 fun main() {
-    Day06.solve()
+    Day06(Extension.Input).solve()
 }

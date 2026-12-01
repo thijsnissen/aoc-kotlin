@@ -3,8 +3,9 @@ package nl.thijsnissen.adventofcode.aoc2025
 import kotlin.math.pow
 import kotlin.math.sqrt
 import nl.thijsnissen.adventofcode.AdventOfCode
+import nl.thijsnissen.adventofcode.AdventOfCode.Companion.Extension
 
-object Day08 : AdventOfCode<Int, Int>("input") {
+class Day08(override val ext: Extension, val connections: Int) : AdventOfCode<Int, Int> {
     val boxes: List<Box> = input().lines().map { Box.fromString(it) }
 
     data class Box(val x: Int, val y: Int, val z: Int) {
@@ -17,10 +18,12 @@ object Day08 : AdventOfCode<Int, Int>("input") {
         }
     }
 
-    fun Set<Set<Box>>.find(b: Box): Set<Box>? = find { it.contains(b) }
+    companion object {
+        private fun Set<Set<Box>>.find(b: Box): Set<Box>? = find { it.contains(b) }
 
-    fun Set<Set<Box>>.union(a: Set<Box>, b: Set<Box>) =
-        minusElement(a).minusElement(b).plusElement(a + b)
+        private fun Set<Set<Box>>.union(a: Set<Box>, b: Set<Box>) =
+            minusElement(a).minusElement(b).plusElement(a + b)
+    }
 
     data class State(val ps: List<Pair<Box, Box>>, val acc: Set<Set<Box>> = emptySet()) {
         fun makeConnection(): State {
@@ -50,19 +53,18 @@ object Day08 : AdventOfCode<Int, Int>("input") {
         companion object {
             fun fromBoxes(bs: List<Box>): State =
                 State(
-                    bs.flatMapIndexed { i, a -> boxes.drop(i + 1).map { b -> a to b } }
+                    bs.flatMapIndexed { i, a -> bs.drop(i + 1).map { b -> a to b } }
                         .sortedBy { it.first.euclidean(it.second) },
                 )
         }
     }
 
-    override fun part1(): Int =
-        State.fromBoxes(boxes).makeConnections(if (getExt() == "test") 10 else 1000).multiply(3)
+    override fun part1(): Int = State.fromBoxes(boxes).makeConnections(connections).multiply(3)
 
     override fun part2(): Int =
         State.fromBoxes(boxes).connectAll(boxes.size).let { it.first.x * it.second.x }
 }
 
 fun main() {
-    Day08.solve()
+    Extension.Input.let { Day08(it, connections = if (it == Extension.Test) 10 else 1000) }.solve()
 }

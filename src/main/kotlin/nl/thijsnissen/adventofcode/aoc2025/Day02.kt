@@ -1,8 +1,9 @@
 package nl.thijsnissen.adventofcode.aoc2025
 
 import nl.thijsnissen.adventofcode.AdventOfCode
+import nl.thijsnissen.adventofcode.AdventOfCode.Companion.Extension
 
-object Day02 : AdventOfCode<Long, Long>("input") {
+class Day02(override val ext: Extension) : AdventOfCode<Long, Long> {
     val idRanges: List<LongRange> = input().split(",").map(::toRange)
 
     fun toRange(s: String): LongRange {
@@ -31,5 +32,5 @@ object Day02 : AdventOfCode<Long, Long>("input") {
 }
 
 fun main() {
-    Day02.solve()
+    Day02(Extension.Input).solve()
 }

@@ -1,8 +1,9 @@
 package nl.thijsnissen.adventofcode.aoc2025
 
 import nl.thijsnissen.adventofcode.AdventOfCode
+import nl.thijsnissen.adventofcode.AdventOfCode.Companion.Extension
 
-object Day11 : AdventOfCode<Long, Long>("input") {
+class Day11(override val ext: Extension) : AdventOfCode<Long, Long> {
     typealias Devices = Map<String, List<String>>
 
     val devices: Devices = input().lines().associate { fromString(it) }.withDefault { emptyList() }
@@ -31,5 +32,5 @@ object Day11 : AdventOfCode<Long, Long>("input") {
 }
 
 fun main() {
-    Day11.solve()
+    Day11(Extension.Input).solve()
 }
