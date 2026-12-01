@@ -42,5 +42,7 @@ interface AdventOfCode<A, B> {
             Test("test"),
             Input("input"),
         }
+
+        fun <A> A.debug(): A = also { println(it) }
     }
 }

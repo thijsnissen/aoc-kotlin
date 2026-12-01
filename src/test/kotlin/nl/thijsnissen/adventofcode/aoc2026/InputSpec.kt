@@ -6,10 +6,10 @@ import org.junit.jupiter.api.Test
 
 object InputSpec {
     @Test
-    fun `Day 1`() {
+    fun `Day 1 - Dusty Shed`() {
         val day = Day01(Extension.Input)
 
-        assertEquals(0, day.part1())
-        assertEquals(0, day.part2())
+        assertEquals(30132480, day.part1())
+        assertEquals(13971330, day.part2())
     }
 }
