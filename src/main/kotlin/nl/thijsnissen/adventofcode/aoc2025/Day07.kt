@@ -1,8 +1,9 @@
 package nl.thijsnissen.adventofcode.aoc2025
 
 import nl.thijsnissen.adventofcode.AdventOfCode
+import nl.thijsnissen.adventofcode.AdventOfCode.Companion.Extension
 
-object Day07 : AdventOfCode<Int, Long>("input") {
+class Day07(override val ext: Extension) : AdventOfCode<Int, Long> {
     typealias Diagram = List<String>
 
     val diagram: Diagram = input().lines()
@@ -84,5 +85,5 @@ object Day07 : AdventOfCode<Int, Long>("input") {
 }
 
 fun main() {
-    Day07.solve()
+    Day07(Extension.Input).solve()
 }

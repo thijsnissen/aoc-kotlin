@@ -2,12 +2,31 @@ package nl.thijsnissen.adventofcode
 
 import kotlin.time.measureTimedValue
 
-abstract class AdventOfCode<A, B>(private val ext: String) {
-    abstract fun part1(): A
+interface AdventOfCode<A, B> {
+    val ext: Extension
 
-    open fun part2(): B? = null
+    fun part1(): A
 
-    private val year: String =
+    fun part2(): B? = null
+
+    fun input(): String =
+        ClassLoader.getSystemResourceAsStream("${year()}/day${day()}.${ext.value}")?.use {
+            it.bufferedReader().readText().trim()
+        } ?: error("Resource not found!")
+
+    fun solve() {
+        val (a1, d1) = measureTimedValue { part1() }
+        val (a2, d2) = measureTimedValue { part2() }
+
+        println("The answer to ${year()} day ${day()} part 1 is: $a1 [${d1.inWholeMilliseconds}ms]")
+        a2?.let { a ->
+            println(
+                "The answer to ${year()} day ${day()} part 2 is: $a [${d2.inWholeMilliseconds}ms]",
+            )
+        }
+    }
+
+    private fun year(): String =
         this::class
             .qualifiedName
             ?.split(".")
@@ -16,22 +35,12 @@ abstract class AdventOfCode<A, B>(private val ext: String) {
             ?.filter { it.isDigit() }
             .orEmpty()
 
-    private val day: String = this::class.simpleName?.filter { it.isDigit() }.orEmpty()
+    private fun day(): String = this::class.simpleName?.filter { it.isDigit() }.orEmpty()
 
-    fun getExt(): String = System.getenv("EXT") ?: ext
-
-    fun input(): String =
-        ClassLoader.getSystemResourceAsStream("$year/day$day.${getExt()}")?.use {
-            it.bufferedReader().readText().trim()
-        } ?: error("Resource not found!")
-
-    fun solve() {
-        val (a1, d1) = measureTimedValue { part1() }
-        val (a2, d2) = measureTimedValue { part2() }
-
-        println("The answer to $year day $day part 1 is: $a1 [${d1.inWholeMilliseconds}ms]")
-        a2?.let { a ->
-            println("The answer to $year day $day part 2 is: $a [${d2.inWholeMilliseconds}ms]")
+    companion object {
+        enum class Extension(val value: String) {
+            Test("test"),
+            Input("input"),
         }
     }
 }

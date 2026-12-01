@@ -1,8 +1,9 @@
 package nl.thijsnissen.adventofcode.aoc2025
 
 import nl.thijsnissen.adventofcode.AdventOfCode
+import nl.thijsnissen.adventofcode.AdventOfCode.Companion.Extension
 
-object Day10 : AdventOfCode<Int, Int>("input") {
+class Day10(override val ext: Extension) : AdventOfCode<Int, Int> {
     val machines: List<Machine> = input().lines().map { Machine.fromString(it) }
 
     data class Machine(val target: Int, val buttons: List<List<Int>>, val joltages: List<Int>) {
@@ -46,6 +47,21 @@ object Day10 : AdventOfCode<Int, Int>("input") {
         }
 
         companion object {
+            private fun <T> List<T>.combinations(): List<List<T>> =
+                (0..size).flatMap { combinations(it) }
+
+            private fun <T> List<T>.combinations(size: Int): List<List<T>> =
+                when {
+                    size == 0 -> listOf(emptyList())
+                    isEmpty() -> emptyList()
+                    else -> {
+                        val h = listOf(first())
+                        val t = drop(1)
+
+                        t.combinations(size - 1).map { h + it } + t.combinations(size)
+                    }
+                }
+
             fun empty(): Machine = Machine(0, emptyList(), emptyList())
 
             fun fromString(s: String): Machine =
@@ -74,20 +90,6 @@ object Day10 : AdventOfCode<Int, Int>("input") {
         }
     }
 
-    fun <T> List<T>.combinations(): List<List<T>> = (0..size).flatMap { combinations(it) }
-
-    fun <T> List<T>.combinations(size: Int): List<List<T>> =
-        when {
-            size == 0 -> listOf(emptyList())
-            isEmpty() -> emptyList()
-            else -> {
-                val h = listOf(first())
-                val t = drop(1)
-
-                t.combinations(size - 1).map { h + it } + t.combinations(size)
-            }
-        }
-
     override fun part1(): Int = machines.sumOf { it.configureIndicatorLights() }
 
     /**
@@ -98,5 +100,5 @@ object Day10 : AdventOfCode<Int, Int>("input") {
 }
 
 fun main() {
-    Day10.solve()
+    Day10(Extension.Input).solve()
 }

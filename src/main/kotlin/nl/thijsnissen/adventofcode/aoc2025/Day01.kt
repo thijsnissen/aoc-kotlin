@@ -2,8 +2,9 @@ package nl.thijsnissen.adventofcode.aoc2025
 
 import kotlin.math.abs
 import nl.thijsnissen.adventofcode.AdventOfCode
+import nl.thijsnissen.adventofcode.AdventOfCode.Companion.Extension
 
-object Day01 : AdventOfCode<Int, Int>("input") {
+class Day01(override val ext: Extension) : AdventOfCode<Int, Int> {
     val instructions: List<Int> = input().lines().map(::parse)
 
     fun parse(s: String): Int {
@@ -45,5 +46,5 @@ object Day01 : AdventOfCode<Int, Int>("input") {
 }
 
 fun main() {
-    Day01.solve()
+    Day01(Extension.Input).solve()
 }

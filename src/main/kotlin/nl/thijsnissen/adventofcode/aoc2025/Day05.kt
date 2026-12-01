@@ -1,8 +1,9 @@
 package nl.thijsnissen.adventofcode.aoc2025
 
 import nl.thijsnissen.adventofcode.AdventOfCode
+import nl.thijsnissen.adventofcode.AdventOfCode.Companion.Extension
 
-object Day05 : AdventOfCode<Int, Long>("input") {
+class Day05(override val ext: Extension) : AdventOfCode<Int, Long> {
     val ingredientIds = input().split("\n\n")
     val fresh: List<LongRange> = ingredientIds.first().lines().map(::toRange)
     val available: List<Long> = ingredientIds.last().lines().map { it.toLong() }
@@ -26,5 +27,5 @@ object Day05 : AdventOfCode<Int, Long>("input") {
 }
 
 fun main() {
-    Day05.solve()
+    Day05(Extension.Input).solve()
 }

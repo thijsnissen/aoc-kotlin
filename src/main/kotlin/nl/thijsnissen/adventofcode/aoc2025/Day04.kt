@@ -1,10 +1,11 @@
 package nl.thijsnissen.adventofcode.aoc2025
 
 import nl.thijsnissen.adventofcode.AdventOfCode
+import nl.thijsnissen.adventofcode.AdventOfCode.Companion.Extension
 import nl.thijsnissen.adventofcode.aoc2025.Day04.Roll.Companion.isAccessible
 import nl.thijsnissen.adventofcode.aoc2025.Day04.Roll.Companion.removeAccessible
 
-object Day04 : AdventOfCode<Int, Int>("input") {
+class Day04(override val ext: Extension) : AdventOfCode<Int, Int> {
     val rolls: Set<Roll> =
         input()
             .lines()
@@ -44,5 +45,5 @@ object Day04 : AdventOfCode<Int, Int>("input") {
 }
 
 fun main() {
-    Day04.solve()
+    Day04(Extension.Input).solve()
 }

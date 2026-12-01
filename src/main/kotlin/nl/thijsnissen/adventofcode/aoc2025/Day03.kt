@@ -1,8 +1,9 @@
 package nl.thijsnissen.adventofcode.aoc2025
 
 import nl.thijsnissen.adventofcode.AdventOfCode
+import nl.thijsnissen.adventofcode.AdventOfCode.Companion.Extension
 
-object Day03 : AdventOfCode<Long, Long>("input") {
+class Day03(override val ext: Extension) : AdventOfCode<Long, Long> {
     val banks: List<List<Int>> = input().lines().map { it.map { it.digitToInt() } }
 
     tailrec fun List<Int>.maxJoltage(n: Int, acc: String = ""): Long =
@@ -19,5 +20,5 @@ object Day03 : AdventOfCode<Long, Long>("input") {
 }
 
 fun main() {
-    Day03.solve()
+    Day03(Extension.Input).solve()
 }

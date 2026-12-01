@@ -1,8 +1,9 @@
 package nl.thijsnissen.adventofcode.aoc2025
 
 import nl.thijsnissen.adventofcode.AdventOfCode
+import nl.thijsnissen.adventofcode.AdventOfCode.Companion.Extension
 
-object Day12 : AdventOfCode<Int, Int>("input") {
+class Day12(override val ext: Extension) : AdventOfCode<Int, Int> {
     val parts: List<String> = input().split("\n\n")
     val presents: List<Int> = parts.dropLast(1).map { it.count { it == '#' } }
     val regions: List<Region> = parts.last().lines().map { Region.fromString(it) }
@@ -29,5 +30,5 @@ object Day12 : AdventOfCode<Int, Int>("input") {
 }
 
 fun main() {
-    Day12.solve()
+    Day12(Extension.Input).solve()
 }

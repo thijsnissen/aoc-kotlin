@@ -22,4 +22,4 @@ jobs:
         with:
           cache-provider: basic
       - name: Build & Test
-        run: EXT=test ./gradlew build
+        run: ./gradlew buildTest
