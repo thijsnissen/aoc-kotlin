@@ -2,8 +2,8 @@ package nl.thijsnissen.adventofcode.aoc2026
 
 import nl.thijsnissen.adventofcode.AdventOfCode
 import nl.thijsnissen.adventofcode.AdventOfCode.Companion.Extension
-import nl.thijsnissen.adventofcode.aoc2026.Day02.Waypoint.Companion.totalDistance
 import nl.thijsnissen.adventofcode.aoc2026.Day02.Waypoint.Companion.rearranged
+import nl.thijsnissen.adventofcode.aoc2026.Day02.Waypoint.Companion.totalDistance
 
 class Day02(override val ext: Extension) : AdventOfCode<Int, Int> {
     val program: List<Waypoint> = input().map(Waypoint::fromInstruction)
