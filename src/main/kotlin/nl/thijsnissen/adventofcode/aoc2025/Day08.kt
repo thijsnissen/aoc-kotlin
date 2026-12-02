@@ -64,7 +64,3 @@ class Day08(override val ext: Extension, val connections: Int) : AdventOfCode<In
     override fun part2(): Int =
         State.fromBoxes(boxes).connectAll(boxes.size).let { it.first.x * it.second.x }
 }
-
-fun main() {
-    Extension.INPUT.let { Day08(it, connections = if (it == Extension.TEST) 10 else 1000) }.solve()
-}

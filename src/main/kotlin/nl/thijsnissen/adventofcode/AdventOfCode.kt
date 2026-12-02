@@ -10,11 +10,11 @@ interface AdventOfCode<A, B> {
     fun part2(): B? = null
 
     fun input(): String =
-        ClassLoader.getSystemResourceAsStream("${year()}/day${day()}.${ext.value}")?.use {
+        ClassLoader.getSystemResourceAsStream("aoc${year()}/day${day()}.${ext.value}")?.use {
             it.bufferedReader().readText().trim()
         } ?: error("Resource not found!")
 
-    fun solve() {
+    fun solve(): Pair<A, B?> {
         val (a1, d1) = measureTimedValue { part1() }
         val (a2, d2) = measureTimedValue { part2() }
 
@@ -24,6 +24,8 @@ interface AdventOfCode<A, B> {
                 "The answer to ${year()} day ${day()} part 2 is: $a [${d2.inWholeMilliseconds}ms]",
             )
         }
+
+        return a1 to a2
     }
 
     private fun year(): String =

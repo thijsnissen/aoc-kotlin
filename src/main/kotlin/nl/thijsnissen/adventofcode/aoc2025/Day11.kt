@@ -30,7 +30,3 @@ class Day11(override val ext: Extension) : AdventOfCode<Long, Long> {
             .firstNotNullOf { it.map { devices.paths(it.first, it.second) }.takeUnless { 0 in it } }
             .reduce { acc, i -> acc * i }
 }
-
-fun main() {
-    Day11(Extension.INPUT).solve()
-}

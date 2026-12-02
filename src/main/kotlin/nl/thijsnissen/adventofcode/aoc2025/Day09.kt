@@ -45,7 +45,3 @@ class Day09(override val ext: Extension) : AdventOfCode<Long, Long> {
         return boxes.first { b -> !lines.any { l -> b.intersection(l) } }.area()
     }
 }
-
-fun main() {
-    Day09(Extension.INPUT).solve()
-}

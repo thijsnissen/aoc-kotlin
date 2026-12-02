@@ -30,7 +30,3 @@ class Day02(override val ext: Extension) : AdventOfCode<Long, Long> {
         it.isInvalidId(it.toString().length / 2 downTo 1)
     }
 }
-
-fun main() {
-    Day02(Extension.INPUT).solve()
-}

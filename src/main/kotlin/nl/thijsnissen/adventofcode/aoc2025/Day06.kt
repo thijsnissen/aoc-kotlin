@@ -55,7 +55,3 @@ class Day06(override val ext: Extension) : AdventOfCode<Long, Long> {
 
     override fun part2(): Long = Problem.forCephalopodMath(worksheet).sumOf(Problem::solve)
 }
-
-fun main() {
-    Day06(Extension.INPUT).solve()
-}

@@ -44,7 +44,3 @@ class Day01(override val ext: Extension) : AdventOfCode<Int, Int> {
 
     override fun part2(): Int = instructions.fold(Dial(), Dial::countZerosDuringRotation).zeros
 }
-
-fun main() {
-    Day01(Extension.INPUT).solve()
-}

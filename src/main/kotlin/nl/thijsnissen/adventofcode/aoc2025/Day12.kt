@@ -28,7 +28,3 @@ class Day12(override val ext: Extension) : AdventOfCode<Int, Int> {
 
     override fun part1(): Int = regions.count { it.solve(presents) }
 }
-
-fun main() {
-    Day12(Extension.INPUT).solve()
-}

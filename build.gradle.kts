@@ -5,9 +5,7 @@ plugins {
 
 group = "nl.thijsnissen"
 
-version = "0.1.0-SNAPSHOT"
-
-description = "My solutions to the Advent of Code puzzles in Kotlin"
+description = "My solutions to the Advent of Code puzzles in Kotlin."
 
 repositories { mavenCentral() }
 
@@ -25,31 +23,38 @@ kotlin {
     }
 }
 
-testing {
-    suites {
-        getByName<JvmTestSuite>("test") { useJUnitJupiter(libs.versions.junit.jupiter) }
+dependencies {
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.junit.platform.launcher)
+}
 
-        withType<JvmTestSuite> {
-            targets.all {
-                testTask.configure {
-                    testLogging { events("passed", "skipped", "failed") }
-                    jvmArgs = listOf("-XX:+HeapDumpOnOutOfMemoryError")
-                }
-            }
-        }
+tasks.withType<Test>().configureEach {
+    useJUnitPlatform()
+    testLogging {
+        events("passed", "skipped", "failed")
+        showStandardStreams = true
     }
+    jvmArgs("-XX:+HeapDumpOnOutOfMemoryError")
 }
 
-tasks.register<Exec>("buildTest") {
-    group = "build"
-    description = "Builds and runs only TestSpec tests."
-    commandLine("./gradlew", "test", "--tests", "*TestSpec", "build")
+tasks.register<Test>("testTest") {
+    group = "verification"
+    description = "Runs only TEST cases."
+
+    testClassesDirs = sourceSets["test"].output.classesDirs
+    classpath = sourceSets["test"].runtimeClasspath
+
+    filter { includeTestsMatching("*TEST*") }
 }
 
-tasks.register<Exec>("buildInput") {
-    group = "build"
-    description = "Builds and runs only InputSpec tests."
-    commandLine("./gradlew", "test", "--tests", "*InputSpec", "build")
+tasks.register<Test>("testInput") {
+    group = "verification"
+    description = "Runs only INPUT cases."
+
+    testClassesDirs = sourceSets["test"].output.classesDirs
+    classpath = sourceSets["test"].runtimeClasspath
+
+    filter { includeTestsMatching("*INPUT*") }
 }
 
 ktfmt { kotlinLangStyle() }

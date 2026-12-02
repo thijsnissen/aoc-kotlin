@@ -98,7 +98,3 @@ class Day10(override val ext: Extension) : AdventOfCode<Int, Int> {
      */
     override fun part2(): Int = machines.sumOf { it.configureCounters() }
 }
-
-fun main() {
-    Day10(Extension.INPUT).solve()
-}
