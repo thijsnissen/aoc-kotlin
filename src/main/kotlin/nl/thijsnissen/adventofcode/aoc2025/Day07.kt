@@ -83,7 +83,3 @@ class Day07(override val ext: Extension) : AdventOfCode<Int, Long> {
 
     override fun part2(): Long = diagram.countTimelines2()
 }
-
-fun main() {
-    Day07(Extension.INPUT).solve()
-}

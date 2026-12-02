@@ -43,7 +43,3 @@ class Day04(override val ext: Extension) : AdventOfCode<Int, Int> {
 
     override fun part2(): Int = rolls.size - rolls.removeAccessible().size
 }
-
-fun main() {
-    Day04(Extension.INPUT).solve()
-}

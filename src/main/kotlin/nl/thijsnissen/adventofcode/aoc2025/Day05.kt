@@ -25,7 +25,3 @@ class Day05(override val ext: Extension) : AdventOfCode<Int, Long> {
 
     override fun part2(): Long = fresh.consolidate().sumOf { it.last - it.first + 1 }
 }
-
-fun main() {
-    Day05(Extension.INPUT).solve()
-}

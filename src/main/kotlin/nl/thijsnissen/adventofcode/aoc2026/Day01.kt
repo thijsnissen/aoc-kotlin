@@ -14,13 +14,7 @@ class Day01(override val ext: Extension) : AdventOfCode<Int, Int> {
         .sortedBy { -it.value }
         .map { it.key }
 
-    fun List<Int>.productBy(fn: (List<Int>) -> List<Int>): Int = fn(this).reduce(Int::times)
+    override fun part1(): Int = idNumbers.orderByOccurrencesDesc().take(3).reduce(Int::times)
 
-    override fun part1(): Int = idNumbers.orderByOccurrencesDesc().productBy { it.take(3) }
-
-    override fun part2(): Int = idNumbers.orderByOccurrencesDesc().productBy { it.takeLast(3) }
-}
-
-fun main() {
-    Day01(Extension.INPUT).solve()
+    override fun part2(): Int = idNumbers.orderByOccurrencesDesc().takeLast(3).reduce(Int::times)
 }

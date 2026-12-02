@@ -22,4 +22,4 @@ jobs:
         with:
           cache-provider: basic
       - name: Build & Test
-        run: ./gradlew buildTest
+        run: ./gradlew ktfmtCheck testTest

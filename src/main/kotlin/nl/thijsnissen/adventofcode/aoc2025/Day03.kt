@@ -18,7 +18,3 @@ class Day03(override val ext: Extension) : AdventOfCode<Long, Long> {
 
     override fun part2(): Long = banks.sumOf { it.maxJoltage(12) }
 }
-
-fun main() {
-    Day03(Extension.INPUT).solve()
-}
