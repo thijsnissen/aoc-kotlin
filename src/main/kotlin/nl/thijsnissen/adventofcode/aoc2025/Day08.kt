@@ -66,5 +66,5 @@ class Day08(override val ext: Extension, val connections: Int) : AdventOfCode<In
 }
 
 fun main() {
-    Extension.Input.let { Day08(it, connections = if (it == Extension.Test) 10 else 1000) }.solve()
+    Extension.INPUT.let { Day08(it, connections = if (it == Extension.TEST) 10 else 1000) }.solve()
 }

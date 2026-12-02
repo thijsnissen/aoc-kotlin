@@ -1,6 +1,5 @@
 package nl.thijsnissen.adventofcode.aoc2026
 
-import kotlin.collections.asReversed
 import nl.thijsnissen.adventofcode.AdventOfCode
 import nl.thijsnissen.adventofcode.AdventOfCode.Companion.Extension
 
@@ -15,13 +14,13 @@ class Day01(override val ext: Extension) : AdventOfCode<Int, Int> {
         .sortedBy { -it.value }
         .map { it.key }
 
-    fun List<Int>.multiplyTopThree(): Int = take(3).reduce { acc, id -> acc * id }
+    fun List<Int>.productBy(fn: (List<Int>) -> List<Int>): Int = fn(this).reduce(Int::times)
 
-    override fun part1(): Int = idNumbers.orderByOccurrencesDesc().multiplyTopThree()
+    override fun part1(): Int = idNumbers.orderByOccurrencesDesc().productBy { it.take(3) }
 
-    override fun part2(): Int = idNumbers.orderByOccurrencesDesc().asReversed().multiplyTopThree()
+    override fun part2(): Int = idNumbers.orderByOccurrencesDesc().productBy { it.takeLast(3) }
 }
 
 fun main() {
-    Day01(Extension.Input).solve()
+    Day01(Extension.INPUT).solve()
 }

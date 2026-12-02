@@ -39,8 +39,8 @@ interface AdventOfCode<A, B> {
 
     companion object {
         enum class Extension(val value: String) {
-            Test("test"),
-            Input("input"),
+            TEST("test"),
+            INPUT("input"),
         }
 
         fun <A> A.debug(): A = also { println(it) }

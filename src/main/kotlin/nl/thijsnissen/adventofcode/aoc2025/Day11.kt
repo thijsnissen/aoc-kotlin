@@ -32,5 +32,5 @@ class Day11(override val ext: Extension) : AdventOfCode<Long, Long> {
 }
 
 fun main() {
-    Day11(Extension.Input).solve()
+    Day11(Extension.INPUT).solve()
 }
