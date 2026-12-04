@@ -3,4 +3,4 @@ My solutions to the Advent of Code puzzles in Kotlin. Puzzles from previous year
 
 ## Events
 * [2025](https://github.com/thijsnissen/aoc-kotlin/tree/main/src/main/kotlin/nl/thijsnissen/adventofcode/aoc2025) `24*`
-* [2026](https://github.com/thijsnissen/aoc-kotlin/tree/main/src/main/kotlin/nl/thijsnissen/adventofcode/aoc2026) `6*`
+* [2026](https://github.com/thijsnissen/aoc-kotlin/tree/main/src/main/kotlin/nl/thijsnissen/adventofcode/aoc2026) `8*`
