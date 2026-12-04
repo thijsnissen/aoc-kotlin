@@ -36,4 +36,20 @@ object Aoc2026Spec {
         assertEquals(3600, part1)
         assertEquals(5911, part2)
     }
+
+    @Test
+    fun `Day 03 (TEST) - Foggy Forest`() {
+        val (part1, part2) = Day03(Extension.TEST).solve()
+
+        assertEquals(5, part1)
+        assertEquals(6, part2)
+    }
+
+    @Test
+    fun `Day 03 (INPUT) - Foggy Forest`() {
+        val (part1, part2) = Day03(Extension.INPUT).solve()
+
+        assertEquals(345, part1)
+        assertEquals(1525, part2)
+    }
 }
