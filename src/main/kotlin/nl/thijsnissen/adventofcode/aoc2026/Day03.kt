@@ -20,10 +20,14 @@ class Day03(override val ext: Extension) : AdventOfCode<Int, Int> {
         // We only verify it's a square for the top left-to-right edge, so we avoid lookups for all
         // four sides of the same square.
         fun isTarget(): Boolean = x > 0 && y >= 0
+
+        companion object {
+            fun fromTrees(a: Tree, b: Tree): Delta = Delta(b.x - a.x, b.y - a.y)
+        }
     }
 
     data class Tree(val x: Int, val y: Int) {
-        fun delta(that: Tree): Delta = Delta(that.x - x, that.y - y)
+        infix fun delta(that: Tree): Delta = Delta.fromTrees(this, that)
 
         operator fun plus(that: Delta): Tree = Tree(x + that.x, y + that.y)
 
@@ -31,7 +35,7 @@ class Day03(override val ext: Extension) : AdventOfCode<Int, Int> {
     }
 
     fun Pair<Tree, Tree>.isSquare(trees: Set<Tree>, gridAligned: Boolean): Boolean {
-        val delta = first.delta(second)
+        val delta = first delta second
         val rotated = delta.rotated()
 
         return when {
