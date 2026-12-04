@@ -44,7 +44,7 @@ tasks.register<Test>("testTest") {
     testClassesDirs = sourceSets["test"].output.classesDirs
     classpath = sourceSets["test"].runtimeClasspath
 
-    filter { includeTestsMatching("*TEST*") }
+    filter { includeTestsMatching("*(TEST)*") }
 }
 
 tasks.register<Test>("testInput") {
@@ -54,7 +54,7 @@ tasks.register<Test>("testInput") {
     testClassesDirs = sourceSets["test"].output.classesDirs
     classpath = sourceSets["test"].runtimeClasspath
 
-    filter { includeTestsMatching("*INPUT*") }
+    filter { includeTestsMatching("*(INPUT)*") }
 }
 
 ktfmt { kotlinLangStyle() }
