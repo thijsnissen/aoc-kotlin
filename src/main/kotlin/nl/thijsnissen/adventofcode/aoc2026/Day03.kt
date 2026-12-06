@@ -2,16 +2,13 @@ package nl.thijsnissen.adventofcode.aoc2026
 
 import nl.thijsnissen.adventofcode.AdventOfCode
 import nl.thijsnissen.adventofcode.AdventOfCode.Companion.Extension
+import nl.thijsnissen.adventofcode.pairs
 
 class Day03(override val ext: Extension) : AdventOfCode<Int, Int> {
     val trees: List<Tree> =
         input().lines().flatMapIndexed { y, l ->
             l.mapIndexedNotNull { x, c -> if (c != '#') null else Tree(x, y) }
         }
-
-    fun <A> List<A>.pairs(): List<Pair<A, A>> = flatMapIndexed { i, first ->
-        drop(i + 1).map { second -> first to second }
-    }
 
     data class Delta(val x: Int, val y: Int) {
         // 90 deg cw on this grid.
