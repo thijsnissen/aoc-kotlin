@@ -15,8 +15,8 @@ interface AdventOfCode<A, B> {
         } ?: error("Resource not found!")
 
     fun solve(): Pair<A, B?> {
-        val (a1, d1) = measureTimedValue { part1() }
-        val (a2, d2) = measureTimedValue { part2() }
+        val [a1, d1] = measureTimedValue { part1() }
+        val [a2, d2] = measureTimedValue { part2() }
 
         println("The answer to ${year()} day ${day()} part 1 is: $a1 [${d1.inWholeMilliseconds}ms]")
         a2?.let { a ->
@@ -44,7 +44,5 @@ interface AdventOfCode<A, B> {
             TEST("test"),
             INPUT("input"),
         }
-
-        fun <A> A.debug(): A = also { println(it) }
     }
 }

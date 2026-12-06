@@ -15,8 +15,8 @@ class Day12(override val ext: Extension) : AdventOfCode<Int, Int> {
 
         companion object {
             fun fromString(s: String): Region {
-                val (size, presents) = s.split(':')
-                val (x, y) = size.split('x')
+                val [size, presents] = s.split(':')
+                val [x, y] = size.split('x')
 
                 return Region(
                     size = x.toInt() * y.toInt(),

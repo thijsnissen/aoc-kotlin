@@ -2,6 +2,7 @@ package nl.thijsnissen.adventofcode.aoc2025
 
 import nl.thijsnissen.adventofcode.AdventOfCode
 import nl.thijsnissen.adventofcode.AdventOfCode.Companion.Extension
+import nl.thijsnissen.adventofcode.pairs
 
 class Day09(override val ext: Extension) : AdventOfCode<Long, Long> {
     typealias Tile = Pair<Long, Long>
@@ -10,7 +11,7 @@ class Day09(override val ext: Extension) : AdventOfCode<Long, Long> {
 
     fun fromString(s: String): Tile = s.split(",").let { it[0].toLong() to it[1].toLong() }
 
-    data class Box(val xMin: Long, val yMin: Long, val xMax: Long, val yMax: Long) {
+    value class Box(val xMin: Long, val yMin: Long, val xMax: Long, val yMax: Long) {
         fun area(): Long = (xMax - xMin + 1) * (yMax - yMin + 1)
 
         fun intersection(that: Box): Boolean =
@@ -25,9 +26,8 @@ class Day09(override val ext: Extension) : AdventOfCode<Long, Long> {
                     yMax = maxOf(t1.second, t2.second),
                 )
 
-            fun combinations(ts: List<Tile>): List<Box> = ts.flatMapIndexed { i, t1 ->
-                ts.drop(i + 1).map { t2 -> fromTiles(t1, t2) }
-            }
+            fun combinations(ts: List<Tile>): List<Box> =
+                ts.pairs().map { [a, b] -> fromTiles(a, b) }
 
             fun perimeter(ts: List<Tile>): List<Box> =
                 ts.zipWithNext().plusElement(ts.last() to ts.first()).map {
