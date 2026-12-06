@@ -34,7 +34,6 @@ tasks.withType<Test>().configureEach {
         events("passed", "skipped", "failed")
         showStandardStreams = true
     }
-    jvmArgs("-XX:+HeapDumpOnOutOfMemoryError")
 }
 
 tasks.register<Test>("testTest") {
