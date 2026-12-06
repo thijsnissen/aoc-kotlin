@@ -2,34 +2,25 @@ package nl.thijsnissen.adventofcode.aoc2026
 
 import nl.thijsnissen.adventofcode.AdventOfCode
 import nl.thijsnissen.adventofcode.AdventOfCode.Companion.Extension
+import nl.thijsnissen.adventofcode.Point2D
 import nl.thijsnissen.adventofcode.pairs
 
 class Day03(override val ext: Extension) : AdventOfCode<Int, Int> {
+    typealias Tree = Point2D
+
+    typealias Delta = Point2D
+
     val trees: List<Tree> =
         input().lines().flatMapIndexed { y, l ->
             l.mapIndexedNotNull { x, c -> if (c != '#') null else Tree(x, y) }
         }
 
-    data class Delta(val x: Int, val y: Int) {
-        // 90 deg cw on this grid.
-        fun rotated(): Delta = Delta(-y, x)
+    // 90 deg cw on this grid.
+    fun Delta.rotated(): Delta = Point2D(-y, x)
 
-        // We only verify it's a square for the top left-to-right edge, so we avoid lookups for all
-        // four sides of the same square.
-        fun isTarget(): Boolean = x > 0 && y >= 0
-
-        companion object {
-            fun fromTrees(a: Tree, b: Tree): Delta = Delta(b.x - a.x, b.y - a.y)
-        }
-    }
-
-    data class Tree(val x: Int, val y: Int) {
-        infix fun delta(that: Tree): Delta = Delta.fromTrees(this, that)
-
-        operator fun plus(that: Delta): Tree = Tree(x + that.x, y + that.y)
-
-        operator fun minus(that: Delta): Tree = Tree(x - that.x, y - that.y)
-    }
+    // We only verify it's a square for the top left-to-right edge, so we avoid lookups for all
+    // four sides of the same square.
+    fun Delta.isTarget(): Boolean = x > 0 && y >= 0
 
     fun Pair<Tree, Tree>.isSquare(trees: Set<Tree>, gridAligned: Boolean): Boolean {
         val delta = first delta second

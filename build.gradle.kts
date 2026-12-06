@@ -19,6 +19,9 @@ kotlin {
             "-Wextra",
             "-verbose",
             "-Xcontext-sensitive-resolution",
+            "-Xreturn-value-checker=full",
+            "-Xstrict-equality-for-structural-classes",
+            "-Xfull-value-classes",
         )
     }
 }

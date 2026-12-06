@@ -9,7 +9,7 @@ class Day03(override val ext: Extension) : AdventOfCode<Long, Long> {
     tailrec fun List<Int>.maxJoltage(n: Int, acc: String = ""): Long =
         if (n == 0) acc.toLong()
         else {
-            val (i, m) = dropLast(n - 1).withIndex().maxBy { it.value }
+            val [i, m] = dropLast(n - 1).withIndex().maxBy { it.value }
 
             drop(i + 1).maxJoltage(n - 1, acc + m)
         }

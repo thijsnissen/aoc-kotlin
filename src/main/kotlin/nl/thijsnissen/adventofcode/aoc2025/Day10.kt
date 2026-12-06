@@ -2,6 +2,7 @@ package nl.thijsnissen.adventofcode.aoc2025
 
 import nl.thijsnissen.adventofcode.AdventOfCode
 import nl.thijsnissen.adventofcode.AdventOfCode.Companion.Extension
+import nl.thijsnissen.adventofcode.combinations
 
 class Day10(override val ext: Extension) : AdventOfCode<Int, Int> {
     val machines: List<Machine> = input().lines().map { Machine.fromString(it) }
@@ -20,7 +21,7 @@ class Day10(override val ext: Extension) : AdventOfCode<Int, Int> {
                 c.getOrPut(js) {
                     if (js.all { it == 0 }) 0
                     else {
-                        patterns.entries.fold(null) { acc, (p, s) ->
+                        patterns.entries.fold(null) { acc, [p, s] ->
                             // Pattern should not exceed target and should match odd/even parity
                             if (!p.indices.all { p[it] <= js[it] && p[it] % 2 == js[it] % 2 }) acc
                             else
@@ -49,18 +50,6 @@ class Day10(override val ext: Extension) : AdventOfCode<Int, Int> {
         companion object {
             private fun <T> List<T>.combinations(): List<List<T>> =
                 (0..size).flatMap { combinations(it) }
-
-            private fun <T> List<T>.combinations(size: Int): List<List<T>> =
-                when {
-                    size == 0 -> listOf(emptyList())
-                    isEmpty() -> emptyList()
-                    else -> {
-                        val h = listOf(first())
-                        val t = drop(1)
-
-                        t.combinations(size - 1).map { h + it } + t.combinations(size)
-                    }
-                }
 
             fun empty(): Machine = Machine(0, emptyList(), emptyList())
 
