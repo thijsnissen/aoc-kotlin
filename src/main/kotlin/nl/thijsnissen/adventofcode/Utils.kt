@@ -28,3 +28,11 @@ fun <A> List<A>.combinations(n: Int): List<List<A>> =
 fun <A> List<A>.pairs(): List<Pair<A, A>> = flatMapIndexed { i, first ->
     drop(i + 1).map { second -> first to second }
 }
+
+tailrec fun binarySearch(min: Int, max: Int, f: (Int) -> Boolean): Int =
+    if (min == max) min
+    else {
+        val mid = (max - min) / 2 + min
+
+        if (f(mid)) binarySearch(min, mid, f) else binarySearch(mid + 1, max, f)
+    }

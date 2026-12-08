@@ -103,4 +103,20 @@ object Aoc2026Spec {
         assertEquals(0, part1)
         assertEquals(0, part2)
     }
+
+    @Test
+    fun `Day 08 (TEST) - Word Pass`() {
+        val [part1, part2] = Day08(Extension.TEST).solve()
+
+        assertEquals("dceacbed", part1)
+        assertEquals("edebcaac", part2)
+    }
+
+    @Test
+    fun `Day 08 (INPUT) - Word Pass`() {
+        val [part1, part2] = Day08(Extension.INPUT).solve()
+
+        assertEquals("fqphvmkbmfbhvmfq", part1)
+        assertEquals("mkbqphhbfmkbqpmv", part2)
+    }
 }
