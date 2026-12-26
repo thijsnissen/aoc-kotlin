@@ -16,7 +16,7 @@ class Day08(override val ext: Extension) : AdventOfCode<String, String> {
             (base + start until base + start + length).map(::characterAt).joinToString("")
 
         tailrec fun characterAt(position: Long): Char =
-            if (position <= seed.length) seed[(position - 1).toInt()]
+            if (position <= seed.length) seed[position.toInt() - 1]
             else {
                 val step = binarySearch(1, Int.MAX_VALUE) { lengthAfter(it) >= position }
                 val offset = position - lengthAfter(step - 1)
@@ -26,10 +26,10 @@ class Day08(override val ext: Extension) : AdventOfCode<String, String> {
             }
 
         // https://en.wikipedia.org/wiki/Triangular_number
-        fun lengthAfter(steps: Int): Long = seed.length.toLong() + steps.toLong() * (steps + 1) / 2
+        fun lengthAfter(steps: Int): Long = seed.length.toLong() + steps.toLong() * (steps + 1L) / 2L
     }
 
-    override fun part1(): String = password.generate(base = 0)
+    override fun part1(): String = password.generate(base = 0L)
 
-    override fun part2(): String = password.generate(base = 100_000_000_000_000)
+    override fun part2(): String = password.generate(base = 100_000_000_000_000L)
 }
