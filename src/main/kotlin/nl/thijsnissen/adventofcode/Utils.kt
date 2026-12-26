@@ -11,6 +11,8 @@ value class Point2D(val x: Int, val y: Int) {
     operator fun plus(that: Point2D): Point2D = Point2D(x + that.x, y + that.y)
 
     operator fun minus(that: Point2D): Point2D = Point2D(x - that.x, y - that.y)
+
+    operator fun div(n: Int): Point2D = Point2D(x / n, y / n)
 }
 
 value class Point3D(val x: Int, val y: Int, val z: Int) {
