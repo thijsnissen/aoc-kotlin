@@ -105,6 +105,22 @@ object Aoc2026Spec {
     }
 
     @Test
+    fun `Day 07 (TEST) - Lava Flows`() {
+        val [part1, part2] = Day07(Extension.TEST).solve()
+
+        assertEquals("10185,13797", part1)
+        assertEquals("9956,13813", part2)
+    }
+
+    @Test
+    fun `Day 07 (INPUT) - Lava Flows`() {
+        val [part1, part2] = Day07(Extension.INPUT).solve()
+
+        assertEquals("10044,11358", part1)
+        assertEquals("10292,14807", part2)
+    }
+
+    @Test
     fun `Day 08 (TEST) - Word Pass`() {
         val [part1, part2] = Day08(Extension.TEST).solve()
 
