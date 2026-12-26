@@ -2,7 +2,6 @@ package nl.thijsnissen.adventofcode.aoc2026
 
 import nl.thijsnissen.adventofcode.AdventOfCode.Companion.Extension
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Test
 
 object Aoc2026Spec {
@@ -87,16 +86,14 @@ object Aoc2026Spec {
     }
 
     @Test
-    @Disabled
     fun `Day 06 (TEST) - Obscured Airfield`() {
         val [part1, part2] = Day06(Extension.TEST).solve()
 
-        assertEquals(0, part1)
+        assertEquals(6, part1)
         assertEquals(0, part2)
     }
 
     @Test
-    @Disabled
     fun `Day 06 (INPUT) - Obscured Airfield`() {
         val [part1, part2] = Day06(Extension.INPUT).solve()
 

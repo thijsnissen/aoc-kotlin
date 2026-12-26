@@ -13,13 +13,6 @@ class Day08(override val ext: Extension, val connections: Int) : AdventOfCode<In
     fun fromString(s: String): Box =
         s.split(",").let { Box(it[0].toInt(), it[1].toInt(), it[2].toInt()) }
 
-    companion object {
-        private fun Set<Set<Box>>.find(b: Box): Set<Box>? = find { it.contains(b) }
-
-        private fun Set<Set<Box>>.union(a: Set<Box>, b: Set<Box>) =
-            minusElement(a).minusElement(b).plusElement(a + b)
-    }
-
     data class State(val ps: List<Pair<Box, Box>>, val acc: Set<Set<Box>> = emptySet()) {
         fun makeConnection(): State {
             val [a, b] = ps.first()
@@ -50,6 +43,11 @@ class Day08(override val ext: Extension, val connections: Int) : AdventOfCode<In
                 State(
                     bs.pairs().sortedBy { it.first.euclidean(it.second) },
                 )
+
+            fun Set<Set<Box>>.find(b: Box): Set<Box>? = find { it.contains(b) }
+
+            fun Set<Set<Box>>.union(a: Set<Box>, b: Set<Box>) =
+                minusElement(a).minusElement(b).plusElement(a + b)
         }
     }
 
